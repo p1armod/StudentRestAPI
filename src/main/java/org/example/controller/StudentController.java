@@ -1,5 +1,6 @@
 package org.example.controller;
 
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.example.dto.AddStudentDTO;
 import org.example.dto.StudentDTO;
@@ -21,7 +22,7 @@ public class StudentController {
     }
 
     @PostMapping("/students")
-    public StudentDTO saveStudent(@RequestBody AddStudentDTO studentDTO){
+    public StudentDTO saveStudent(@RequestBody @Valid AddStudentDTO studentDTO){
         return studentService.saveStudent(studentDTO);
     }
 
@@ -31,7 +32,7 @@ public class StudentController {
     }
 
     @PutMapping("/students/{id}")
-    public StudentDTO updateStudent(@PathVariable Long id, @RequestBody AddStudentDTO studentDTO){
+    public StudentDTO updateStudent(@PathVariable Long id, @RequestBody @Valid AddStudentDTO studentDTO){
         return studentService.updateStudent(id,studentDTO);
     }
 
